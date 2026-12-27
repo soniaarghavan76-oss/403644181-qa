@@ -1,0 +1,690 @@
+def member_discount(visits):
+    """Return the loyalty discount based on the number of visits."""
+    if visits >= 6:
+        return 10
+    return 0
+EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ py -m pytest -v
+=========== test session starts ===========
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S7-11\Downloads\403644181-qa
+collected 17 items                         
+
+test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
+test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
+test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
+test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
+test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
+test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
+test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
+test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
+test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
+test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
+test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
+test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
+test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
+test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
+test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
+test_parking.py::test_empty_code_403644181 PASSED [ 94%]
+test_parking.py::test_code_with_space_403644181 PASSED [100%]
+
+=========== 17 passed in 0.04s ============
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git diff --check
+warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git status
+On branch feature/403644181-tests
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   parking.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        __pycache__/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ rm -rf __pycache__
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git add parking.py
+warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git commit -m "Implement member discount function"
+[feature/403644181-tests 563ea75] Implement member discount function
+ 1 file changed, 7 insertions(+)
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git status
+On branch feature/403644181-tests
+nothing to commit, working tree clean
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ 
+$ cat > parking.py <<'EOF'
+FREE_HOURS = 2
+RATE = 1
+DAILY_CAP = RATE * 5
+MIN_LEN = 9
+MAX_LEN = MIN_LEN + 4
+
+
+def parking_fee(hours):
+    """Calculate parking fee for the given hours. 403644181
+    Args: hours (int): Number of parked hours.
+    Returns: int: Parking fee in euros.
+    """
+    if hours <= FREE_HOURS:
+        return 0
+    fee = RATE * (hours - FREE_HOURS)
+    if fee > DAILY_CAP:
+        fee = DAILY_CAP
+    return fee
+
+
+def is_valid_code(code):
+    """Check whether a parking code has a valid length and no spaces.
+    Args: code (str): Parking code to validate.
+    Returns: bool: True if valid, otherwise False.
+    """
+    if len(code) < MIN_LEN:
+        return False
+    if len(code) > MAX_LEN:
+        return False
+    if " " in code:
+        return False
+    return True
+
+
+def member_discount(visits):
+    """Return the loyalty discount based on the number of visits.
+    Args: visits (int): Number of customer visits.
+    Returns: int: Discount percentage.
+    """
+    if visits >= 6:
+        return 10
+    return 0
+EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ py -m pytest -v
+=========== test session starts ===========
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S7-11\Downloads\403644181-qa
+collected 17 items                         
+
+test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
+test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
+test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
+test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
+test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
+test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
+test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
+test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
+test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
+test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
+test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
+test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
+test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
+test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
+test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
+test_parking.py::test_empty_code_403644181 PASSED [ 94%]
+test_parking.py::test_code_with_space_403644181 PASSED [100%]
+
+=========== 17 passed in 0.04s ============
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git diff --check
+warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ 
+$ cat > README.md <<'EOF'
+Examiner: Sonia Arghavan
+Student ID: 403644181
+Last digit: 1
+
+## Project
+A simple parking fee and customer discount system with automated unit tests.
+
+## Files
+- parking.py: Contains parking fee, parking code validation, and member discount functions.
+- test_parking.py: Unit tests for parking fee and parking code validation.
+- test_discount.py: Unit tests for customer loyalty discounts.
+- docs/parking_flow.md: Parking fee flowchart.
+
+## Fee rule
+The first 2 hours are free. From the 3rd hour, the fee is 1 euro per hour, with a maximum fee of 5 euros.
+
+## Run tests
+Run all tests using:
+
+```bash
+py -m pytest -v
+> EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ cat README.md
+Examiner: Sonia Arghavan
+Student ID: 403644181
+Last digit: 1
+
+## Project
+A simple parking fee and customer discount system with automated unit tests.
+
+## Files
+- parking.py: Contains parking fee, parking code validation, and member discount functions.
+- test_parking.py: Unit tests for parking fee and parking code validation.
+- test_discount.py: Unit tests for customer loyalty discounts.
+- docs/parking_flow.md: Parking fee flowchart.
+
+## Fee rule
+The first 2 hours are free. From the 3rd hour, the fee is 1 euro per hour, with a maximum fee of 5 euros.
+
+## Run tests
+Run all tests using:
+
+```bash
+py -m pytest -v
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ 
+$ cat > README.md <<'EOF'
+Examiner: Sonia Arghavan
+Student ID: 403644181
+Last digit: 1
+
+## Project
+A simple parking fee and customer discount system with automated unit tests.
+
+## Files
+- parking.py: Contains parking fee, parking code validation, and member discount functions.
+- test_parking.py: Unit tests for parking fee and parking code validation.
+- test_discount.py: Unit tests for customer loyalty discounts.
+- docs/parking_flow.md: Parking fee flowchart.
+
+## Fee rule
+The first 2 hours are free. From the 3rd hour, the fee is 1 euro per hour, with a maximum fee of 5 euros.
+
+## Run tests
+Run all tests using:
+
+```bash
+py -m pytest -v
+> EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ 
+$ mkdir -p docs
+
+cat > docs/parking_flow.md <<'EOF'
+# Parking Fee Flowchart
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{hours <= 2?}
+    B -- Yes --> C[fee = 0]
+    B -- No --> D[fee = RATE * (hours - 2)]
+    D --> E{fee > 5 * RATE?}
+    E -- Yes --> F[fee = 5 * RATE]
+    E -- No --> G[Return fee]
+    F --> G
+    C --> G
+    G --> H([End])
+> EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ cat docs/parking_flow.md
+# Parking Fee Flowchart
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{hours <= 2?}
+    B -- Yes --> C[fee = 0]
+    B -- No --> D[fee = RATE * (hours - 2)]
+    D --> E{fee > 5 * RATE?}
+    E -- Yes --> F[fee = 5 * RATE]
+    E -- No --> G[Return fee]
+    F --> G
+    C --> G
+    G --> H([End])
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git diff --check
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ py -m pytest -v
+=========== test session starts ===========
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S7-11\Downloads\403644181-qa
+collected 17 items                         
+
+test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
+test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
+test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
+test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
+test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
+test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
+test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
+test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
+test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
+test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
+test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
+test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
+test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
+test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
+test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
+test_parking.py::test_empty_code_403644181 PASSED [ 94%]
+test_parking.py::test_code_with_space_403644181 PASSED [100%]
+
+=========== 17 passed in 0.04s ============
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git status
+On branch feature/403644181-tests
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+        modified:   parking.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        __pycache__/
+        docs/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git add parking.py README.md docs/parking_flow.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/parking_flow.md', LF will be replaced by CRLF the next time Git touches it
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git commit -m "Add project documentation and parking flowchart"
+[feature/403644181-tests 0de9272] Add project documentation and parking flowchart
+ 3 files changed, 45 insertions(+), 2 deletions(-)
+ create mode 100644 docs/parking_flow.md
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ rm -rf __pycache__
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git status
+On branch feature/403644181-tests
+nothing to commit, working tree clean
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git push -u origin feature/403644181-testsEnumerating objects: 18, done.
+Counting objects: 100% (18/18), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (15/15), done.
+Writing objects: 100% (16/16), 2.58 KiB | 1.29 MiB/s, done.
+Total 16 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), done.
+remote: 
+remote: Create a pull request for 'feature/403644181-tests' on GitHub by visiting:
+remote:      https://github.com/soniaarghavan76-oss/403644181-qa/pull/new/feature/403644181-tests
+remote: 
+To https://github.com/soniaarghavan76-oss/403644181-qa.git
+ * [new branch]      feature/403644181-tests -> feature/403644181-tests
+branch 'feature/403644181-tests' set up to track 'origin/feature/403644181-tests'.
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ rm -rf __pycache__
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git push -u origin feature/403644181-testsbranch 'feature/403644181-tests' set up to track 'origin/feature/403644181-tests'.
+Everything up-to-date
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ 
+$ cat > README.md <<'EOF'
+Examiner: Sonia Arghavan
+Student ID: 403644181
+Last digit: 1
+
+## Project
+A simple parking fee and customer discount system with automated unit tests.
+
+## Files
+- parking.py: Contains parking fee, parking code validation, and member discount functions.
+- test_parking.py: Unit tests for parking fee and parking code validation.
+- test_discount.py: Unit tests for customer loyalty discounts.
+- docs/parking_flow.md: Parking fee flowchart.
+
+## Fee rule
+The first 2 hours are free. From the 3rd hour, the fee is 1 euro per hour, with a maximum fee of 5 euros.
+
+## Run tests
+Run all tests using:
+
+```bash
+py -m pytest -v
+> EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ cat > docs/parking_flow.md <<'EOF'
+> EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ 
+$ cat > docs/parking_flow.md <<'EOF'
+# Parking Fee Flowchart
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{hours <= 2?}
+    B -- Yes --> C[fee = 0]
+    B -- No --> D[fee = RATE * (hours - 2)]
+    D --> E{fee > 5 * RATE?}
+    E -- Yes --> F[fee = 5 * RATE]
+    E -- No --> G[Return fee]
+    F --> G
+    C --> G
+    G --> H([End])
+> EOF
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ ```bash
+py -m pytest -v
+git diff --check
+git status
+> EOF
+> EOF
+> ^C
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ py -m pytest -v
+=========== test session starts ===========
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S7-11\Downloads\403644181-qa
+collected 17 items                         
+
+test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
+test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
+test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
+test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
+test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
+test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
+test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
+test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
+test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
+test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
+test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
+test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
+test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
+test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
+test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
+test_parking.py::test_empty_code_403644181 PASSED [ 94%]
+test_parking.py::test_code_with_space_403644181 PASSED [100%]
+
+=========== 17 passed in 0.04s ============
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git diff --check
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/parking_flow.md', LF will be replaced by CRLF the next time Git touches it
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git status
+On branch feature/403644181-tests
+Your branch is up to date with 'origin/feature/403644181-tests'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        __pycache__/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ py -m pytest -v
+=========== test session starts ===========
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S7-11\Downloads\403644181-qa
+collected 17 items                         
+
+test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
+test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
+test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
+test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
+test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
+test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
+test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
+test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
+test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
+test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
+test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
+test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
+test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
+test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
+test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
+test_parking.py::test_empty_code_403644181 PASSED [ 94%]
+test_parking.py::test_code_with_space_403644181 PASSED [100%]
+
+=========== 17 passed in 0.04s ============
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ cat README.md
+Examiner: Sonia Arghavan
+Student ID: 403644181
+Last digit: 1
+
+## Project
+A simple parking fee and customer discount system with automated unit tests.
+
+## Files
+- parking.py: Contains parking fee, parking code validation, and member discount functions.
+- test_parking.py: Unit tests for parking fee and parking code validation.
+- test_discount.py: Unit tests for customer loyalty discounts.
+- docs/parking_flow.md: Parking fee flowchart.
+
+## Fee rule
+The first 2 hours are free. From the 3rd hour, the fee is 1 euro per hour, with a maximum fee of 5 euros.
+
+## Run tests
+Run all tests using:
+
+```bash
+py -m pytest -v
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ cat docs/parking_flow.md
+# Parking Fee Flowchart
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{hours <= 2?}
+    B -- Yes --> C[fee = 0]
+    B -- No --> D[fee = RATE * (hours - 2)]
+    D --> E{fee > 5 * RATE?}
+    E -- Yes --> F[fee = 5 * RATE]
+    E -- No --> G[Return fee]
+    F --> G
+    C --> G
+    G --> H([End])
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ printf '\n%s\n' '```' >> README.md
+printf '\n%s\n' '```' >> docs/parking_flow.md
+rm -rf __pycache__
+git diff --check
+git status
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/parking_flow.md', LF will be replaced by CRLF the next time Git touches it
+On branch feature/403644181-tests
+Your branch is up to date with 'origin/feature/403644181-tests'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+        modified:   docs/parking_flow.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ tail -n 5 README.md
+tail -n 5 docs/parking_flow.md
+
+```bash
+py -m pytest -v
+
+```
+    F --> G
+    C --> G
+    G --> H([End])
+
+```
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ py -m pytest -v
+=========== test session starts ===========
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S7-11\Downloads\403644181-qa
+collected 17 items                         
+
+test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
+test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
+test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
+test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
+test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
+test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
+test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
+test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
+test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
+test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
+test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
+test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
+test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
+test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
+test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
+test_parking.py::test_empty_code_403644181 PASSED [ 94%]
+test_parking.py::test_code_with_space_403644181 PASSED [100%]
+
+=========== 17 passed in 0.04s ============
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git add README.md docs/parking_flow.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/parking_flow.md', LF will be replaced by CRLF the next time Git touches it
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git commit -m "Fix documentation code blocks"
+[feature/403644181-tests 41ff2ed] Fix documentation code blocks
+ 2 files changed, 4 insertions(+)
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git push origin feature/403644181-tests
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (5/5), 523 bytes | 523.00 KiB/s, done.
+Total 5 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/soniaarghavan76-oss/403644181-qa.git
+   0de9272..41ff2ed  feature/403644181-tests -> feature/403644181-tests
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git pull origin main
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (1/1), 922 bytes | 461.00 KiB/s, done.
+From https://github.com/soniaarghavan76-oss/403644181-qa
+ * branch            main       -> FETCH_HEAD
+   15cbb3e..6467109  main       -> origin/main
+Updating 15cbb3e..6467109
+Fast-forward
+ README.md            | 21 ++++++++++++++++++-
+ docs/parking_flow.md | 15 ++++++++++++++
+ parking.py           | 42 ++++++++++++++++++++++++++++++++++++++
+ test_discount.py     | 17 ++++++++++++++++
+ test_parking.py      | 57 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 151 insertions(+), 1 deletion(-)
+ create mode 100644 docs/parking_flow.md
+ create mode 100644 parking.py
+ create mode 100644 test_discount.py
+ create mode 100644 test_parking.py
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        __pycache__/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ rm -rf __pycache__
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ py -m pytest -v
+=========== test session starts ===========
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S7-11\Downloads\403644181-qa
+collected 17 items                         
+
+test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
+test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
+test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
+test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
+test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
+test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
+test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
+test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
+test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
+test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
+test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
+test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
+test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
+test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
+test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
+test_parking.py::test_empty_code_403644181 PASSED [ 94%]
+test_parking.py::test_code_with_space_403644181 PASSED [100%]
+
+=========== 17 passed in 0.06s ============
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ rm -rf __pycache__
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git add terminal.txt
+fatal: pathspec 'terminal.txt' did not match any files
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ notepad terminal.txt
