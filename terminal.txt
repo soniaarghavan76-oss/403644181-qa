@@ -1,158 +1,3 @@
-def member_discount(visits):
-    """Return the loyalty discount based on the number of visits."""
-    if visits >= 6:
-        return 10
-    return 0
-EOF
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ py -m pytest -v
-=========== test session starts ===========
-platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\S7-11\Downloads\403644181-qa
-collected 17 items                         
-
-test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
-test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
-test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
-test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
-test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
-test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
-test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
-test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
-test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
-test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
-test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
-test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
-test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
-test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
-test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
-test_parking.py::test_empty_code_403644181 PASSED [ 94%]
-test_parking.py::test_code_with_space_403644181 PASSED [100%]
-
-=========== 17 passed in 0.04s ============
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ git diff --check
-warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ git status
-On branch feature/403644181-tests
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   parking.py
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-        __pycache__/
-
-no changes added to commit (use "git add" and/or "git commit -a")
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ rm -rf __pycache__
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ git add parking.py
-warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ git commit -m "Implement member discount function"
-[feature/403644181-tests 563ea75] Implement member discount function
- 1 file changed, 7 insertions(+)
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ git status
-On branch feature/403644181-tests
-nothing to commit, working tree clean
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ 
-$ cat > parking.py <<'EOF'
-FREE_HOURS = 2
-RATE = 1
-DAILY_CAP = RATE * 5
-MIN_LEN = 9
-MAX_LEN = MIN_LEN + 4
-
-
-def parking_fee(hours):
-    """Calculate parking fee for the given hours. 403644181
-    Args: hours (int): Number of parked hours.
-    Returns: int: Parking fee in euros.
-    """
-    if hours <= FREE_HOURS:
-        return 0
-    fee = RATE * (hours - FREE_HOURS)
-    if fee > DAILY_CAP:
-        fee = DAILY_CAP
-    return fee
-
-
-def is_valid_code(code):
-    """Check whether a parking code has a valid length and no spaces.
-    Args: code (str): Parking code to validate.
-    Returns: bool: True if valid, otherwise False.
-    """
-    if len(code) < MIN_LEN:
-        return False
-    if len(code) > MAX_LEN:
-        return False
-    if " " in code:
-        return False
-    return True
-
-
-def member_discount(visits):
-    """Return the loyalty discount based on the number of visits.
-    Args: visits (int): Number of customer visits.
-    Returns: int: Discount percentage.
-    """
-    if visits >= 6:
-        return 10
-    return 0
-EOF
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ py -m pytest -v
-=========== test session starts ===========
-platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S7-11\AppData\Local\Programs\Python\Python313\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\S7-11\Downloads\403644181-qa
-collected 17 items                         
-
-test_discount.py::test_discount_zero_visits_403644181 PASSED [  5%]
-test_discount.py::test_discount_five_visits_403644181 PASSED [ 11%]
-test_discount.py::test_discount_six_visits_403644181 PASSED [ 17%]
-test_discount.py::test_discount_eight_visits_403644181 PASSED [ 23%]
-test_parking.py::test_parking_fee_zero_hours_403644181 PASSED [ 29%]
-test_parking.py::test_parking_fee_two_hours_403644181 PASSED [ 35%]
-test_parking.py::test_parking_fee_three_hours_403644181 PASSED [ 41%]
-test_parking.py::test_parking_fee_four_hours_403644181 PASSED [ 47%]
-test_parking.py::test_parking_fee_six_hours_403644181 PASSED [ 52%]
-test_parking.py::test_parking_fee_seven_hours_403644181 PASSED [ 58%]
-test_parking.py::test_parking_fee_eight_hours_403644181 PASSED [ 64%]
-test_parking.py::test_code_length_8_403644181 PASSED [ 70%]
-test_parking.py::test_code_length_9_403644181 PASSED [ 76%]
-test_parking.py::test_code_length_13_403644181 PASSED [ 82%]
-test_parking.py::test_code_length_14_403644181 PASSED [ 88%]
-test_parking.py::test_empty_code_403644181 PASSED [ 94%]
-test_parking.py::test_code_with_space_403644181 PASSED [100%]
-
-=========== 17 passed in 0.04s ============
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ git diff --check
-warning: in the working copy of 'parking.py', LF will be replaced by CRLF the next time Git touches it
-
-S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (feature/403644181-tests)
-$ 
-$ cat > README.md <<'EOF'
-Examiner: Sonia Arghavan
-Student ID: 403644181
-Last digit: 1
 
 ## Project
 A simple parking fee and customer discount system with automated unit tests.
@@ -686,5 +531,197 @@ S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
 $ git add terminal.txt
 fatal: pathspec 'terminal.txt' did not match any files
 
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ notepad terminal.txt
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ [200~ls -l terminal.txt
+bash: [200~ls: command not found
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ ls -l terminal.txt
+-rw-r--r-- 1 S7-11 197121 27587 Dec 27 00:58 terminal.txt
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git add terminal.txt
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git commit -m "Add terminal session log"
+[main 2de0a36] Add terminal session log
+ 1 file changed, 690 insertions(+)
+ create mode 100644 terminal.txt
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git push origin main
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 3.12 KiB | 3.12 MiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/soniaarghavan76-oss/403644181-qa.git
+   6467109..2de0a36  main -> main
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ 
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ cd ~/Downloads/403644181-qa
+git pull origin main
+notepad docs/parking_flow.md
+From https://github.com/soniaarghavan76-oss/403644181-qa
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ 
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ git add docs/parking_flow.md
+git commit -m "Fix Mermaid parking flowchart"
+git push origin main
+[main 00d6974] Fix Mermaid parking flowchart
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 516 bytes | 516.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/soniaarghavan76-oss/403644181-qa.git
+   2de0a36..00d6974  main -> main
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ notepad terminal.txt
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ notepad terminal.txt
+
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ cat test_parking.pycat test_parking.py
+cat: test_parking.pycat: No such file or directory
+from parking import parking_fee, is_valid_code
+
+# Tests for parking_fee
+
+def test_parking_fee_zero_hours_403644181():
+    assert parking_fee(0) == 0
+
+
+def test_parking_fee_two_hours_403644181():
+    assert parking_fee(2) == 0
+
+
+def test_parking_fee_three_hours_403644181():
+    assert parking_fee(3) == 1
+
+
+def test_parking_fee_four_hours_403644181():
+    assert parking_fee(4) == 2
+
+
+def test_parking_fee_six_hours_403644181():
+    assert parking_fee(6) == 4
+
+
+def test_parking_fee_seven_hours_403644181():
+    assert parking_fee(7) == 5
+
+
+def test_parking_fee_eight_hours_403644181():
+    assert parking_fee(8) == 5
+
+
+# Tests for is_valid_code
+
+def test_code_length_8_403644181():
+    assert is_valid_code("ABCDEFG1") is False
+
+
+def test_code_length_9_403644181():
+    assert is_valid_code("ABCDEFG12") is True
+
+
+def test_code_length_13_403644181():
+    assert is_valid_code("ABCDEFGHIJKLM") is True
+
+
+def test_code_length_14_403644181():
+    assert is_valid_code("ABCDEFGHIJKLMN") is False
+
+
+def test_empty_code_403644181():
+    assert is_valid_code("") is False
+
+
+def test_code_with_space_403644181():
+    assert is_valid_code("ABCD EF12") is False
+S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
+$ cat test_parking.py
+from parking import parking_fee, is_valid_code
+
+# Tests for parking_fee
+
+def test_parking_fee_zero_hours_403644181():
+    assert parking_fee(0) == 0
+
+
+def test_parking_fee_two_hours_403644181():
+    assert parking_fee(2) == 0
+
+
+def test_parking_fee_three_hours_403644181():
+    assert parking_fee(3) == 1
+
+
+def test_parking_fee_four_hours_403644181():
+    assert parking_fee(4) == 2
+
+
+def test_parking_fee_six_hours_403644181():
+    assert parking_fee(6) == 4
+
+
+def test_parking_fee_seven_hours_403644181():
+    assert parking_fee(7) == 5
+
+
+def test_parking_fee_eight_hours_403644181():
+    assert parking_fee(8) == 5
+
+
+# Tests for is_valid_code
+
+def test_code_length_8_403644181():
+    assert is_valid_code("ABCDEFG1") is False
+
+
+def test_code_length_9_403644181():
+    assert is_valid_code("ABCDEFG12") is True
+
+
+def test_code_length_13_403644181():
+    assert is_valid_code("ABCDEFGHIJKLM") is True
+
+
+def test_code_length_14_403644181():
+    assert is_valid_code("ABCDEFGHIJKLMN") is False
+
+
+def test_empty_code_403644181():
+    assert is_valid_code("") is False
+
+
+def test_code_with_space_403644181():
+    assert is_valid_code("ABCD EF12") is False
 S7-11@SITE7-11 UCRT64 ~/Downloads/403644181-qa (main)
 $ notepad terminal.txt
