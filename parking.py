@@ -20,3 +20,10 @@ def is_valid_code(code):
     if " " in code:
         return False
     return True
+
+
+def member_discount(visits):
+    """Return the loyalty discount based on the number of visits."""
+    if visits >= 6:
+        return 10
+    return 0
